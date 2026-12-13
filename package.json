@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-autotouch",
+  "version": "0.1.0",
+  "description": "n8n community node for Autotouch — search, create, update, and delete B2B leads and companies via the Autotouch API",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "autotouch",
+    "sales",
+    "crm",
+    "outbound",
+    "leads",
+    "companies"
+  ],
+  "license": "MIT",
+  "homepage": "https://www.autotouch.ai/docs/api",
+  "author": {
+    "name": "Autotouch AI",
+    "email": "nic@autotouch.ai",
+    "url": "https://www.autotouch.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Autotouch-AI/n8n-nodes-autotouch.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/AutotouchApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Autotouch/Autotouch.node.js"
+    ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.5",
+    "eslint": "^9.32.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
