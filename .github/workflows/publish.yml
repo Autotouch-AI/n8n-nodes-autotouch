@@ -24,3 +24,5 @@ jobs:
       - run: npx --yes @n8n/scan-community-package .
       - run: npm install -g npm@latest
       - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
